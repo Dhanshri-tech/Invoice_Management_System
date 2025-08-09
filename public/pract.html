@@ -1,0 +1,75 @@
+<style>
+    .detailHolder {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers all `.dm` divs in a vertical line */
+    width: 100%;
+}
+
+.dm {
+    display: flex;
+    align-items: center; /* Keeps label and div/input on the same line */
+    justify-content: space-between; /* Ensures space between label and div/input */
+    width: 600px; 
+
+    max-width: 600px; /* Adjust width as needed */
+    margin-bottom: 10px; /* Adds spacing between rows */
+}
+
+.dm label {
+    width: 30%; /* Ensures labels are aligned */
+    text-align: left;
+}
+
+.div1, .dm input {
+    width: 65%; /* Ensures all divs and inputs align vertically */
+    min-height: 30px;
+    background-color: red;
+}
+
+
+</style>
+<div id="generateInvoice" class="home1">
+    <form action="" id="queryInvoice">
+        <h2 class="invocieGeneratingSubHeading">Seller's Details:</h2>
+        <div class="detailHolder">
+            <div class="details"> 
+                <div class="dm"><label for="" id="name">Name:</label><div id="printname" class="div1"></div></div>
+                <div class="dm"><label for="" id="address">Address:</label><div id="printaddress" class="div1" ></div></div>
+                <div class="dm"><label for="">Email Id:</label><div id="printemail" class="div1"></div></div>
+                <div class="dm"><label for="">Contact No:</label><div id="printcontact" class="div1"></div></div>
+            </div>  
+        </div>
+        <h2 class="invocieGeneratingSubHeading">Buyer's Details:</h2>
+        <div class="detailHolder">
+            <div class="details1">
+                <div class="dm"><label for="">Name:</label><input type="text" id="buyer-name"></div>
+                <div class="dm"><label for="">Address:</label><input type="text" id="buyer-address"></div>
+                <div class="dm"><label for="">Email Id:</label> <input type="email" name="" id="buyer-email"></div>
+                <div class="dm"><label for="">Contact No:</label><input type="number" name="" id="buyer-contact"></div>
+                <div class="dm"><label for="">Invoice Date:</label><input type="date" id="invoiceDate" ></div>
+            </div>  
+
+        </div>
+        <h2>Items</h2>
+        <div class="detailHolder">
+            <table id="items-table">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <button type="button" class="btn" id="add-item">Add Item</button>
+        <div class="total">
+            <strong>Grand Total: </strong> <span id="grand-total">0.00</span>
+        </div>
+        <button type="button" class="btn" id="generate-invoice">Generate Invoice</button>
+        <button class="btn" onclick="printInvoice()">Print Invoice</button>
+    </form>
+</div>
